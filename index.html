@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <meta name="description" content="Commercial Door Pros - Professional commercial door installation, repair, and maintenance services across Ontario. Steel doors, aluminum storefronts, automatic doors, and 24/7 emergency service.">
+    <title>Commercial Door Pros | Commercial Door Installation & Repair Ontario</title>
+    <style>
+        :root {
+            --primary: #1a3a5c;      /* Deep navy blue */
+            --primary-dark: #0f2a44;
+            --accent: #e87c2e;        /* Vibrant orange */
+            --accent-light: #f09a58;
+            --secondary-gray: #4a627a;
+            --light-bg: #f8fafc;
+            --gray-light: #eef2f5;
+            --text-dark: #2c3e50;
+            --text-muted: #5a6e82;
+            --shadow-sm: 0 12px 24px -8px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 20px 35px -12px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+            line-height: 1.5;
+            color: var(--text-dark);
+            background: var(--light-bg);
+            scroll-behavior: smooth;
+        }
+        .container {
+            width: 90%;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+        header {
+            background: var(--primary);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+            padding: 0.9rem 0;
+        }
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .logo {
+            font-weight: 800;
+            font-size: 1.6rem;
+            letter-spacing: -0.3px;
+            color: white;
+        }
+        .logo span {
+            color: var(--accent);
+        }
+        .logo small {
+            font-size: 0.65rem;
+            font-weight: 400;
+            display: block;
+            color: #b8cfec;
+            letter-spacing: 0.5px;
+        }
+        nav ul {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        nav a {
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: #f0f4f8;
+            transition: var(--transition);
+        }
+        nav a:hover {
+            color: var(--accent);
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--accent);
+            color: white;
+            padding: 0.85rem 2rem;
+            border-radius: 40px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: var(--transition);
+            box-shadow: 0 6px 14px rgba(232,124,46,0.3);
+            border: none;
+        }
+        .btn:hover {
+            background: var(--accent-light);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 22px rgba(232,124,46,0.35);
+        }
+        .hero {
+            background: linear-gradient(115deg, rgba(26,58,92,0.92) 0%, rgba(15,42,68,0.88) 100%), url('https://commercialdoorpros.ca/wp-content/uploads/2026/02/commercial-door-experts-mobile.webp');
+            background-size: cover;
+            background-position: center 30%;
+            padding: 5rem 0 6rem;
+            text-align: center;
+            color: white;
+        }
+        .hero-badge {
+            background: rgba(232,124,46,0.2);
+            backdrop-filter: blur(4px);
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            border-radius: 60px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+            border-left: 3px solid var(--accent);
+        }
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            opacity: 0.92;
+        }
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 2rem;
+            position: relative;
+            color: var(--primary);
+        }
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: var(--accent);
+            border-radius: 3px;
+        }
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        .feature-card {
+            background: white;
+            border-radius: 28px;
+            padding: 1.8rem;
+            transition: var(--transition);
+            border: 1px solid #e0e8f0;
+            box-shadow: var(--shadow-sm);
+            text-align: center;
+        }
+        .feature-card i {
+            font-size: 2.2rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 2.5rem 0;
+        }
+        .service-card {
+            background: white;
+            border-radius: 28px;
+            padding: 2rem;
+            transition: var(--transition);
+            border: 1px solid #e0e8f0;
+            box-shadow: var(--shadow-sm);
+        }
+        .service-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--accent);
+            box-shadow: var(--shadow-md);
+        }
+        .service-icon {
+            font-size: 2.3rem;
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+        .article-full {
+            background: white;
+            border-radius: 32px;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid #e0e8f0;
+            transition: var(--transition);
+        }
+        .article-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.2rem;
+            border-bottom: 1px solid #e0e8f0;
+            padding-bottom: 1rem;
+            margin-bottom: 1.5rem;
+            color: #6c86a0;
+            font-size: 0.85rem;
+        }
+        .article-content {
+            line-height: 1.75;
+            font-size: 1.03rem;
+        }
+        .article-content h3 {
+            margin: 1.5rem 0 0.8rem;
+            color: var(--primary);
+            font-size: 1.4rem;
+        }
+        .article-content ul, .article-content ol {
+            margin: 1rem 0 1rem 1.8rem;
+        }
+        .article-content blockquote {
+            border-left: 5px solid var(--accent);
+            background: #fef7f0;
+            padding: 1rem 1.5rem;
+            border-radius: 20px;
+            margin: 1.5rem 0;
+            font-style: italic;
+        }
+        .disclaimer {
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid #e0e8f0;
+            font-size: 0.8rem;
+            color: #6c86a0;
+        }
+        .contact-block {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 32px;
+            margin: 2rem 0;
+            text-align: center;
+            border: 1px solid #e0e8f0;
+            box-shadow: var(--shadow-sm);
+        }
+        .map {
+            height: 380px;
+            border-radius: 28px;
+            overflow: hidden;
+            margin: 2rem 0;
+            box-shadow: var(--shadow-md);
+        }
+        .hero-image {
+            width: 100%;
+            border-radius: 32px;
+            margin: 1rem 0;
+            box-shadow: var(--shadow-md);
+            object-fit: cover;
+        }
+        footer {
+            background: var(--primary);
+            color: #e0e8f4;
+            padding: 3rem 0 1rem;
+            margin-top: 2rem;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        .footer-col h4 {
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.85rem;
+        }
+        @media (max-width: 780px) {
+            .header-container {
+                flex-direction: column;
+                gap: 0.8rem;
+            }
+            nav ul {
+                gap: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .section-title {
+                font-size: 1.7rem;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+<header>
+    <div class="container header-container">
+        <div class="logo">Commercial <span>Door Pros</span><small>Ontario's Trusted Experts</small></div>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#whyus">Why Us</a></li>
+                <li><a href="#articles">Insights</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<!-- Hero section -->
+<section id="home" class="hero">
+    <div class="container">
+        <div class="hero-badge">🔧 Professional Commercial Door Services Since 2010</div>
+        <h1>Professional Commercial Door<br>Installation & Repair Across Ontario</h1>
+        <p>Expert installation, maintenance, and 24/7 emergency repair for steel doors, aluminum storefronts, and automatic door systems.</p>
+        <a href="tel:+16476925820" class="btn" style="margin-top: 1.8rem;">📞 Call Now: (647) 692-5820 →</a>
+    </div>
+</section>
+
+<!-- Primary image from website -->
+<div class="container">
+    <img class="hero-image" src="https://commercialdoorpros.ca/wp-content/uploads/2026/02/commercial-door-experts-mobile.webp" alt="Commercial door experts at work">
+    <p style="text-align: center; color: #6c86a0; margin-top: 0.5rem; font-size: 0.85rem;">Professional commercial door installation and repair across Ontario</p>
+</div>
+
+<!-- Welcome / About section -->
+<section class="container">
+    <div style="text-align: center; max-width: 800px; margin: 0 auto;">
+        <h2 class="section-title">Welcome to Commercial Door Pros</h2>
+        <p style="font-size: 1.05rem; line-height: 1.7;">At Commercial Door Pros, we specialize in professional commercial door installation, maintenance, and repair services across Ontario. Our team of skilled technicians delivers reliable and secure door solutions tailored to businesses of all sizes.</p>
+        <p style="font-size: 1.05rem; line-height: 1.7; margin-top: 1rem;">With a commitment to safety, durability, and customer satisfaction, Commercial Door Pros ensures your commercial property remains secure and fully operational.</p>
+    </div>
+</section>
+
+<!-- Key value props -->
+<section class="container">
+    <div class="feature-grid">
+        <div class="feature-card"><i class="fas fa-clock"></i><h3>24/7 Emergency Service</h3><p>Round-the-clock commercial door repair to keep your business secure.</p></div>
+        <div class="feature-card"><i class="fas fa-shield-alt"></i><h3>Licensed & Insured</h3><p>Fully certified technicians with comprehensive liability coverage.</p></div>
+        <div class="feature-card"><i class="fas fa-truck"></i><h3>Rapid Response</h3><p>Fast, efficient service across the Greater Toronto Area and Ontario.</p></div>
+    </div>
+</section>
+
+<!-- Services section -->
+<section id="services" class="container">
+    <h2 class="section-title">Our Commercial Door Services</h2>
+    <div class="services-grid">
+        <div class="service-card"><i class="fas fa-door-open service-icon"></i><h3>Commercial Door Installation</h3><p>Expert installation of steel doors, aluminum storefront doors, and security doors for commercial properties.</p></div>
+        <div class="service-card"><i class="fas fa-wrench service-icon"></i><h3>Door Repair & Maintenance</h3><p>Fast and efficient repair services to ensure smooth operation and long-term performance.</p></div>
+        <div class="service-card"><i class="fas fa-robot service-icon"></i><h3>Automatic Doors</h3><p>Professional installation and servicing of automatic and sliding door systems.</p></div>
+        <div class="service-card"><i class="fas fa-bolt service-icon"></i><h3>24/7 Emergency Services</h3><p>Emergency commercial door repair services to keep your business secure at all times.</p></div>
+        <div class="service-card"><i class="fas fa-key service-icon"></i><h3>Security Door Systems</h3><p>High-security doors, access control integration, and reinforced entry systems.</p></div>
+        <div class="service-card"><i class="fas fa-charging-station service-icon"></i><h3>Storefront Glass & Aluminum</h3><p>Complete storefront solutions including glass replacement and frame repair.</p></div>
+    </div>
+</section>
+
+<!-- Why choose us section -->
+<section id="whyus" class="container" style="background: #fef7f0; border-radius: 48px; padding: 2rem 1.5rem; margin: 2rem auto;">
+    <h2 class="section-title">Why Choose Commercial Door Pros?</h2>
+    <div class="feature-grid" style="margin-bottom: 0;">
+        <div class="feature-card" style="background: white;"><i class="fas fa-trophy"></i><h3>Years of Experience</h3><p>Decades of combined experience in commercial door systems.</p></div>
+        <div class="feature-card" style="background: white;"><i class="fas fa-map-marker-alt"></i><h3>Ontario-Wide Coverage</h3><p>Serving Toronto, GTA, and surrounding regions with rapid dispatch.</p></div>
+        <div class="feature-card" style="background: white;"><i class="fas fa-dollar-sign"></i><h3>Competitive Pricing</h3><p>Transparent quotes with no hidden fees. Free estimates available.</p></div>
+    </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- ========== 📝 COMPLETE ARTICLE SECTION ===================== -->
+<!-- ========== REPLACE WITH YOUR FULL ARTICLE TEXT ============ -->
+<!-- ============================================================ -->
+<section id="articles" class="container">
+    <h2 class="section-title">Commercial Door Insights & Maintenance Tips</h2>
+   
+<h1>Complete Guide to Commercial Windows and Doors: Security, Energy Efficiency, and Modern Building Solutions</h1>
+
+<p>In today’s commercial construction and property management industries, durability, security, and energy efficiency are top priorities when selecting building components. High-quality <a href="https://commercialdoorpros.ca/"><strong>commercial windows and doors</strong></a> play a critical role in ensuring safety, enhancing aesthetics, and improving energy performance in office buildings, retail spaces, industrial facilities, and institutional properties. Commercial Door Pros is recognized for providing professional-grade installation, repair, and replacement solutions designed to meet the demanding requirements of modern commercial properties.</p>
+
+<p>Commercial windows and doors are not just architectural features—they are essential components that influence security, insulation, accessibility, and overall building performance. Choosing the right systems ensures long-term reliability and compliance with building codes.</p>
+
+<p>As commercial spaces evolve, businesses increasingly prioritize high-performance materials that reduce energy costs and improve occupant comfort while maintaining strong security standards.</p>
+
+<p>Commercial Door Pros delivers customized solutions designed to meet the unique needs of commercial properties across different industries.</p>
+
+<h2>What Are Commercial Windows and Doors?</h2>
+
+<p>Commercial windows and doors are specially designed building components used in business and industrial properties.</p>
+
+<p>They are built with stronger materials compared to residential systems to withstand heavy usage, environmental stress, and security demands.</p>
+
+<p>These systems often include reinforced frames, tempered or laminated glass, and advanced locking mechanisms.</p>
+
+<p>Commercial Door Pros specializes in providing durable and efficient commercial-grade installations for all types of properties.</p>
+
+<h2>Importance of Commercial Windows and Doors</h2>
+
+<p>Commercial buildings require systems that can handle high traffic and frequent use without compromising safety or performance.</p>
+
+<p>Windows and doors also play a major role in energy efficiency by reducing heat loss and improving insulation.</p>
+
+<p>They enhance security by preventing unauthorized access and protecting valuable assets.</p>
+
+<p>Commercial Door Pros focuses on delivering solutions that balance durability, security, and energy performance.</p>
+
+<h2>Types of Commercial Windows</h2>
+
+<p>There are several types of commercial windows designed for different applications and building requirements.</p>
+
+<p>Fixed windows provide natural light without ventilation and are often used in modern office buildings.</p>
+
+<p>Sliding windows allow for ventilation and are commonly used in retail and institutional settings.</p>
+
+<p>Tilt-and-turn windows offer flexibility and improved airflow control.</p>
+
+<p>Commercial Door Pros provides a wide range of commercial window solutions tailored to property needs.</p>
+
+<h2>Types of Commercial Doors</h2>
+
+<p>Commercial doors are available in multiple configurations depending on functionality and security requirements.</p>
+
+<p>Automatic sliding doors are commonly used in retail stores and hospitals for convenience and accessibility.</p>
+
+<p>Steel doors provide maximum security for industrial and high-risk environments.</p>
+
+<p>Glass storefront doors enhance visibility and modern aesthetics for commercial spaces.</p>
+
+<p>Commercial Door Pros offers expert installation and replacement services for all door types.</p>
+
+<h2>Energy Efficiency in Commercial Systems</h2>
+
+<p>Energy efficiency is a major consideration in modern commercial building design.</p>
+
+<p>High-performance windows and doors help reduce heating and cooling costs by improving insulation.</p>
+
+<p>Low-E glass coatings and insulated frames contribute to better thermal performance.</p>
+
+<p>Commercial Door Pros installs energy-efficient systems designed to reduce operational expenses.</p>
+
+<h2>Security Features of Commercial Windows and Doors</h2>
+
+<p>Security is one of the most important factors in commercial building design.</p>
+
+<p>Reinforced frames, impact-resistant glass, and advanced locking systems help prevent break-ins.</p>
+
+<p>Access control systems can also be integrated into commercial door systems.</p>
+
+<p>Commercial Door Pros provides secure and reliable solutions for commercial properties.</p>
+
+<h2>Materials Used in Commercial Systems</h2>
+
+<p>Commercial windows and doors are made from durable materials such as aluminum, steel, and reinforced glass.</p>
+
+<p>Aluminum frames are lightweight, strong, and resistant to corrosion.</p>
+
+<p>Steel doors provide maximum strength and security for high-risk environments.</p>
+
+<p>Commercial Door Pros uses high-quality materials to ensure long-lasting performance.</p>
+
+<h2>Installation and Professional Services</h2>
+
+<p>Proper installation is essential for ensuring performance, safety, and compliance with building codes.</p>
+
+<p>Incorrect installation can lead to air leaks, security issues, and operational inefficiencies.</p>
+
+<p>Professional services ensure long-term reliability and optimal system performance.</p>
+
+<p>Commercial Door Pros provides expert installation and maintenance services for commercial properties.</p>
+
+<h2>Maintenance and Repair Services</h2>
+
+<p>Regular maintenance is essential for keeping commercial windows and doors in optimal condition.</p>
+
+<p>Wear and tear from frequent use can lead to operational issues over time.</p>
+
+<p>Timely repairs help prevent costly replacements and ensure continued performance.</p>
+
+<p>Commercial Door Pros offers reliable maintenance and repair solutions for commercial clients.</p>
+
+<h2>Glass Options for Commercial Windows</h2>
+
+<p>Commercial windows use different types of glass depending on safety and performance requirements.</p>
+
+<p>Tempered glass provides increased strength and safety in case of breakage.</p>
+
+<p>Laminated glass improves security and reduces noise pollution.</p>
+
+<p>Commercial Door Pros provides customized glass solutions for commercial applications.</p>
+
+<h2>Accessibility and Building Code Compliance</h2>
+
+<p>Commercial properties must comply with strict building codes and accessibility regulations.</p>
+
+<p>Automatic doors and ADA-compliant systems ensure accessibility for all users.</p>
+
+<p>Proper design and installation are essential for legal compliance.</p>
+
+<p>Commercial Door Pros ensures all installations meet required building standards.</p>
+
+<h2>Benefits of Upgrading Commercial Windows and Doors</h2>
+
+<p>Upgrading commercial systems improves energy efficiency, security, and building appearance.</p>
+
+<p>Modern systems also reduce maintenance costs and improve property value.</p>
+
+<p>Better insulation leads to reduced energy consumption and improved comfort.</p>
+
+<p>Commercial Door Pros provides upgrade solutions tailored to modern commercial needs.</p>
+
+<h2>Challenges in Commercial Building Systems</h2>
+
+<p>Commercial buildings face challenges such as heavy usage, environmental exposure, and security risks.</p>
+
+<p>Older systems may lack energy efficiency and modern safety features.</p>
+
+<p>Frequent maintenance is required to ensure continued performance.</p>
+
+<p>Commercial Door Pros helps businesses overcome these challenges with reliable solutions.</p>
+
+<h2>Innovations in Commercial Windows and Doors</h2>
+
+<p>Modern technology has improved the performance and functionality of commercial systems.</p>
+
+<p>Smart glass technology allows for adjustable transparency and improved energy control.</p>
+
+<p>Automated door systems enhance convenience and security.</p>
+
+<p>Commercial Door Pros stays updated with the latest industry innovations.</p>
+
+<h2>Commercial Applications Across Industries</h2>
+
+<p>Commercial windows and doors are used in retail stores, office buildings, hospitals, warehouses, and schools.</p>
+
+<p>Each industry has specific requirements for safety, accessibility, and durability.</p>
+
+<p>Custom solutions ensure optimal performance in every environment.</p>
+
+<p>Commercial Door Pros serves a wide range of industries with tailored systems.</p>
+
+<h2>Why Professional Services Matter</h2>
+
+<p>Professional installation ensures proper fitting, safety, and long-term durability.</p>
+
+<p>Expert services help businesses avoid costly repairs and compliance issues.</p>
+
+<p>Proper design improves energy efficiency and security performance.</p>
+
+<p>Commercial Door Pros delivers professional-grade solutions for commercial properties.</p>
+
+<h2>Future of Commercial Windows and Doors</h2>
+
+<p>The future of commercial building systems focuses on sustainability, automation, and smart technology.</p>
+
+<p>Energy-efficient materials and digital access systems are becoming more common.</p>
+
+<p>Innovations continue to improve safety, performance, and environmental impact.</p>
+
+<p>Commercial Door Pros continues to evolve with industry advancements.</p>
+
+<h2>Why Choose Commercial Door Pros</h2>
+
+<p>Commercial Door Pros is a trusted provider of commercial window and door solutions.</p>
+
+<p>The company specializes in installation, repair, and replacement services for commercial properties.</p>
+
+<p>Its focus on quality, durability, and performance ensures long-term client satisfaction.</p>
+
+<p>Commercial Door Pros continues to support businesses with reliable building solutions.</p>
+
+<h2>Conclusion</h2>
+
+<p>Commercial windows and doors are essential components of modern business infrastructure, providing security, efficiency, and aesthetic value. Proper selection and installation ensure long-term performance and compliance with building standards.</p>
+
+<p>Commercial Door Pros delivers professional solutions designed to meet the demanding needs of commercial properties with reliability and expertise.</p>
+
+<!-- ==================== END ARTICLE ZONE ====================== -->
+
+<!-- Contact Section -->
+<section id="contact" class="container">
+    <h2 class="section-title">Contact Commercial Door Pros</h2>
+    <div class="contact-block">
+        <p style="max-width: 700px; margin: 0 auto 1rem;">Reach out to Commercial Door Pros for professional commercial door services across Ontario.</p>
+        <div class="contact-info" style="margin: 1.2rem 0;">
+            <p><strong>📞 Phone:</strong> <a href="tel:+16476925820" style="color: var(--accent);">+1 (647) 692-5820</a></p>
+            <p><strong>✉️ Email:</strong> info@commercialdoorpros.ca</p>
+            <p><strong>📍 Office Address:</strong> 251 Sassafras Cir, Thornhill, ON L4J 8M6, Canada</p>
+            <p><strong>⏰ Hours:</strong> Monday–Friday 8am–6pm | 24/7 Emergency Service</p>
+            <p><strong>🌎 Serving:</strong> Greater Toronto Area & all of Ontario</p>
+        </div>
+        <a href="tel:+16476925820" class="btn">📞 Call for Free Estimate</a>
+    </div>
+    <div class="map">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2878.473602362822!2d-79.4722012!3d43.8252771!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x882b2ea70e7c0183%3A0x1b61956bd13f6b7b!2s251%20Sassafras%20Cir%2C%20Thornhill%2C%20ON%20L4J%208M6%2C%20Canada!5e0!3m2!1sen!2s!4v1771251814428!5m2!1sen!2s" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>Commercial Door Pros</h4>
+                <p>Professional commercial door installation, repair, and maintenance across Ontario. Steel doors, aluminum storefronts, automatic doors, and 24/7 emergency service.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Services</h4>
+                <p>Installation • Repair • Maintenance • Automatic Doors • Security Doors • Storefront Glass • 24/7 Emergency</p>
+            </div>
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <p>📞 (647) 692-5820</p>
+                <p>✉️ info@commercialdoorpros.ca</p>
+                <p>📍 251 Sassafras Cir, Thornhill, ON</p>
+                <p>🔹 Licensed & Insured • Free Estimates</p>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2026 Commercial Door Pros — Ontario's trusted commercial door experts.
+        </div>
+    </div>
+</footer>
+
+<script>
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const target = this.getAttribute('href');
+            if (target && target !== '#') {
+                const targetElement = document.querySelector(target);
+                if (targetElement) {
+                    e.preventDefault();
+                    targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            }
+        });
+    });
+</script>
+</body>
+</html>
